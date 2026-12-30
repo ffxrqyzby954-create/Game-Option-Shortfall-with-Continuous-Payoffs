@@ -1,0 +1,172 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Shortfall risk for game options]{Nonattainment of shortfall risk for game options with continuous payoffs}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Game option, shortfall risk, Black--Scholes model, optimal stopping, nonattainment}
+\begin{document}
+\begin{abstract}
+In the Black--Scholes market with any constant nonzero drift, we construct a game option with bounded continuous Markov payoffs and equal payments at maturity. On an open interval of initial capitals the minimum shortfall problem has no solution. We compute the infimum and approximate it with cancellation times that take only two values.
+\end{abstract}
+\maketitle
+
+\section{A game option in a fixed market}
+Let the bond be constant and let $S_t=s\exp(\kappa W_t+(\vartheta-\kappa^2/2)t)$
+on $[0,2]$, with $s,\kappa>0$ and $\vartheta\ne0$. We work in the
+augmented natural filtration of Brownian motion $W$ under $\Pp$.
+The seller may cancel at $\sigma$ for $X_\sigma$, and the buyer may
+exercise at $\tau$ for $Y_\tau$, with priority in a tie. For nonnegative
+self-financing wealth $V$ starting at $x$ put
+\[
+ R(V,\sigma)=\sup_\tau \E\big[
+ (X_\sigma\ind_{\{\sigma<\tau\}}+Y_\tau\ind_{\{\tau\le\sigma\}}
+ -V_{\sigma\wedge\tau})^+\big],\qquad R(x)=\inf_{V,\sigma}R(V,\sigma).
+\]
+All stops take values in $[0,2]$. Dolinsky and Kifer \cite{DK} study
+binomial approximation of this problem. Dolinsky \cite[Theorem~3.1 and
+Remark~3.6]{D} gives a counterexample to attainment with a terminal jump
+and a continuous version in which the stock drift changes at an intermediate
+date. We keep the coefficients constant and both payments continuous.
+
+Set $\theta=-\vartheta/\kappa$, $Z_t=\exp(\theta W_t-\theta^2 t/2)$ and
+$dQ=Z_2\,d\Pp$. Let $g(z)=z/(1+z)$ and
+$L_t=\E[g(Z_2)\mid\mathcal F_t]$. Take
+\begin{equation}\label{pay}
+ h(t)=1+t^2(t-1)^2,\qquad
+ X_t=\frac{h(t)L_t}{1\wedge(2Z_t)},\qquad Y_t=(t-1)^+X_t .
+\end{equation}
+
+\begin{theorem}
+The payments in \eqref{pay} are bounded continuous functions of time and
+current stock price with $0\le Y\le X$ and $X_2=Y_2$. Put
+\[
+ c=L_0,\qquad U=X_1\ind_{\{Z_1<1/2\}},\qquad \nu=\E_Q U .
+\]
+Then $0<\nu<c/2$. For every $0<x<\nu$ the capital is below the
+superhedging price, $R(x)=c-2x$, and no admissible pair attains this value.
+\end{theorem}
+
+\begin{proof}[Regularity of the payments]
+We have $0<L_t\le1\wedge Z_t$, so $X_t\le5$.
+For a standard normal $N$, define
+$M_t=\exp(\theta\sqrt{2-t}\,N-\theta^2(2-t)/2)$,
+$\ell(t,z)=\E g(zM_t)$. Then $L_t=\ell(t,Z_t)$.
+As $z\downarrow0$, $\ell(t,z)/z\to1$ uniformly in $t$, since the
+error is at most $z\E M_t^2\le ze^{2\theta^2}$. As $z\to\infty$,
+$1-\ell(t,z)\le z^{-1}\E M_t^{-1}\le z^{-1}e^{2\theta^2}$.
+Thus the ratio $\ell(t,z)/(1\wedge(2z))$ extends continuously to zero and
+infinity. Substituting
+\[
+ Z_t=(S_t/s)^{\theta/\kappa}
+ \exp\left[-\tfrac12\theta^2t-(\theta/\kappa)(\vartheta-\kappa^2/2)t\right]
+\]
+gives continuous functions on nonnegative prices, extended constantly in
+price below zero. Uniform continuity on compact sets gives continuous
+nonanticipative maps on continuous path space.
+\end{proof}
+
+\section{The equality cases and an approximating sequence}
+\begin{proof}[Proof of the risk assertions]
+Since $S$ is a $Q$-martingale, $V$ is a nonnegative $Q$-local martingale,
+hence a supermartingale. Taking $\tau=2$ and using
+$(a-v)^++2zv\ge a\min(1,2z)$ for $a,v,z\ge0$, we obtain
+\begin{align}
+ R(V,\sigma)+2x
+ &\ge \E[(X_\sigma-V_\sigma)^++2Z_\sigma V_\sigma]\notag\\
+ &\ge \E[h(\sigma)L_\sigma]\ge\E L_\sigma=c.\label{eq:lb}
+\end{align}
+In particular any superhedge costs at least $c/2$. By construction
+\[
+ Z_1U=\tfrac12 L_1\ind_{\{Z_1<1/2\}},\qquad
+ X_1-U=L_1\ind_{\{Z_1\ge1/2\}} .
+\]
+The law of $Z_1$ charges both sides of $1/2$, so $0<\nu<c/2$ and
+$\E(X_1-U)=c-2\nu$.
+
+Equality in \eqref{eq:lb} requires $\sigma\in\{0,1\}$ almost surely,
+since $L>0$ and $h=1$ only at those times. Triviality of $\mathcal F_0$
+makes the choice deterministic. At zero, the shortfall is at least
+$c-x>c-2x$. At one, the pointwise inequality on $\{Z_1<1/2\}$ is strict
+unless $V_1=X_1$, forcing $x\ge\E_Q V_1\ge\nu$. Both cases are impossible.
+
+Fix $0<p<x/\nu$ and $0<\eps<1$. With $\Phi$ the standard normal
+distribution function put
+\[
+ A_\eps=\{W_\eps\le\sqrt\eps\,\Phi^{-1}(p)\},\qquad
+ \sigma_\eps=\ind_{A_\eps}+\eps\ind_{A_\eps^c},\qquad
+ D_\eps=U\ind_{A_\eps}.
+\]
+The claim $D_\eps$ is $\mathcal F_{\sigma_\eps}$-measurable. We have
+\begin{equation}\label{mix}
+ \E_Q D_\eps\longrightarrow p\nu,\qquad
+ \E[\ind_{A_\eps}(X_1-U)]\longrightarrow p(c-2\nu).
+\end{equation}
+Indeed $Z_1U$ and $X_1-U$ are bounded functions of $Z_1$ continuous off
+$1/2$. Replacing $Z_1$ in each by
+$\exp(\theta(W_1-W_\eps)-\theta^2(1-\eps)/2)$ changes it by $o(1)$ in
+$L^1$ and makes it independent of $A_\eps$.
+
+For small $\eps$, $C_\eps=\E_Q D_\eps<x$. Brownian martingale
+representation under $Q$ replicates $D_\eps$ by the bounded nonnegative
+wealth $\E_Q[D_\eps\mid\mathcal F_t]$, since $dS_t=\kappa S_t\,dW_t^Q$.
+Add cash $x-C_\eps$. At cancellation the wealth is at least $D_\eps$.
+The buyer receives zero on exercising by $\sigma_\eps\le1$, so waiting
+to maturity maximizes shortfall. Hence
+\[
+ R(x)\le\E[\ind_{A_\eps}(X_1-U)+\ind_{A_\eps^c}X_\eps]
+ \longrightarrow p(c-2\nu)+(1-p)c
+\]
+by \eqref{mix} and bounded convergence. Letting $p\uparrow x/\nu$
+proves the claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{D} Y. Dolinsky, \emph{On shortfall risk minimization for game options}, Mod. Stoch. Theory Appl. \textbf{7} (2020), \href{https://arxiv.org/abs/2002.01528v1}{arXiv:2002.01528v1}.
+\bibitem{DK} Y. Dolinsky and Y. Kifer, \emph{Binomial approximations of shortfall risk for game options}, Ann. Appl. Probab. \textbf{18} (2008), 1737--1770.
+\end{thebibliography}
+\end{document}
